@@ -40,6 +40,13 @@ export declare class ProtocolControl__factory {
         stateMutability: string;
         type: string;
         anonymous?: undefined;
+    } | {
+        stateMutability: string;
+        type: string;
+        inputs?: undefined;
+        anonymous?: undefined;
+        name?: undefined;
+        outputs?: undefined;
     })[];
     static createInterface(): ProtocolControlInterface;
     static connect(address: string, signerOrProvider: Signer | Provider): ProtocolControl;
