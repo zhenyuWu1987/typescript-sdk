@@ -7,16 +7,16 @@
 <b>Signature:</b>
 
 ```typescript
-getAllListings(filter?: ListingFilter): Promise<Listing[]>;
+getAllListings(filter?: ListingFilter): Promise<ListingMetadata[]>;
 ```
 
 ## Parameters
 
 |  Parameter | Type | Description |
 |  --- | --- | --- |
-|  filter | ListingFilter |  |
+|  filter | [ListingFilter](./sdk.listingfilter.md) |  |
 
 <b>Returns:</b>
 
-Promise&lt;Listing\[\]&gt;
+Promise&lt;[ListingMetadata](./sdk.listingmetadata.md)<!-- -->\[\]&gt;
 

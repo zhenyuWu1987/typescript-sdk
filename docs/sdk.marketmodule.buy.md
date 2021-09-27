@@ -7,7 +7,7 @@
 <b>Signature:</b>
 
 ```typescript
-buy(listingId: string, quantity: BigNumberish): Promise<Listing>;
+buy(listingId: string, quantity: BigNumberish): Promise<ListingMetadata>;
 ```
 
 ## Parameters
@@ -19,5 +19,5 @@ buy(listingId: string, quantity: BigNumberish): Promise<Listing>;
 
 <b>Returns:</b>
 
-Promise&lt;Listing&gt;
+Promise&lt;[ListingMetadata](./sdk.listingmetadata.md)<!-- -->&gt;
 
