@@ -7,7 +7,7 @@
 <b>Signature:</b>
 
 ```typescript
-export declare function getRoleHash(role: Role): string;
+export declare function getRoleHash(role: Role): BytesLike;
 ```
 
 ## Parameters
@@ -18,5 +18,5 @@ export declare function getRoleHash(role: Role): string;
 
 <b>Returns:</b>
 
-string
+BytesLike
 
