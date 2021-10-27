@@ -7,7 +7,7 @@
 <b>Signature:</b>
 
 ```typescript
-transfer(to: string, amount: BigNumber): Promise<void>;
+transfer(to: string, amount: BigNumber): Promise<TransactionReceipt>;
 ```
 
 ## Parameters
@@ -19,5 +19,5 @@ transfer(to: string, amount: BigNumber): Promise<void>;
 
 <b>Returns:</b>
 
-Promise&lt;void&gt;
+Promise&lt;TransactionReceipt&gt;
 
