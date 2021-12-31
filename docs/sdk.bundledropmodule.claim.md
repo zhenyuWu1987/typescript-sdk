@@ -10,7 +10,7 @@
 <b>Signature:</b>
 
 ```typescript
-claim(tokenId: BigNumberish, quantity: BigNumberish, proofs?: BytesLike[]): Promise<void>;
+claim(tokenId: BigNumberish, quantity: BigNumberish, proofs: BytesLike[]): Promise<void>;
 ```
 
 ## Parameters
