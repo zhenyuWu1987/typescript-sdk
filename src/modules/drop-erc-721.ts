@@ -17,7 +17,8 @@ export class DropErc721Module {
     input: DropErc721ModuleDeploy,
   } as const;
 
-  private contractWrapper: ContractWrapper<DropERC721>;
+  public contractWrapper: ContractWrapper<DropERC721>;
+
   public metadata: ContractMetadata<
     DropERC721,
     typeof DropErc721Module["schema"]
@@ -40,7 +41,9 @@ export class DropErc721Module {
       DropErc721Module.schema,
     );
 
-    // this.roles = new Roles(this.contract);
+    // this.roles = new Roles(this.contractWrapper, [""]);
+    // this.contractWrapper.contract.getRol
+
     // this.royalties = new Royalties(this.contract);
   }
 
