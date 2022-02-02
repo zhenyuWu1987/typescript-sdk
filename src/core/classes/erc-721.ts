@@ -16,6 +16,7 @@ import { NetworkOrSignerOrProvider, TransactionResultPromise } from "../types";
 import { NotFoundError, RestrictedTransferError } from "../../common";
 import { UpdateableNetwork } from "../interfaces/module";
 import { SDKOptions, SDKOptionsSchema } from "../../schema/sdk-options";
+import { fetchTokenMetadata, getTokenMetadata } from "../../common/nft";
 
 export class Erc721<T extends DropERC721 | TokenERC721>
   implements UpdateableNetwork
@@ -221,7 +222,10 @@ export class Erc721<T extends DropERC721 | TokenERC721>
    * await module.transfer(toAddress, tokenId);
    * ```
    */
-  public async transfer(to: string, tokenId: string): TransactionResultPromise {
+  public async transfer(
+    to: string,
+    tokenId: BigNumberish,
+  ): TransactionResultPromise {
     if (await this.isTransferRestricted()) {
       throw new RestrictedTransferError(
         await this.contractWrapper.getSignerAddress(),
@@ -291,13 +295,6 @@ export class Erc721<T extends DropERC721 | TokenERC721>
     if (!tokenUri) {
       throw new NotFoundError();
     }
-    // TODO: include recursive metadata IPFS resolving for all
-    // properties with a hash
-    const jsonMetadata = JSON.parse(await this.storage.get(tokenUri));
-    return CommonNFTOutput.parse({
-      id: BigNumber.from(tokenId),
-      uri: tokenUri,
-      ...jsonMetadata,
-    });
+    return fetchTokenMetadata(tokenId, tokenUri, this.storage);
   }
 }
