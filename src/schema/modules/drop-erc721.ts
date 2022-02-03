@@ -1,4 +1,3 @@
-import { CommonNFTInput, CommonNFTOutput } from "../tokens/common/index";
 import {
   CommonModuleOutputSchema,
   CommonModuleSchema,
@@ -22,6 +21,4 @@ export const DropErc721ModuleSchema = {
   deploy: DropErc721ModuleDeploy,
   output: DropErc721ModuleOutput,
   input: DropErc721ModuleInput,
-  tokenInput: CommonNFTInput,
-  tokenOutput: CommonNFTOutput,
 };
