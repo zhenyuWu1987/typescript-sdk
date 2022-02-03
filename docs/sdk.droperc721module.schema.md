@@ -27,15 +27,14 @@ static schema: {
             description?: string | undefined;
             image?: string | File | Buffer | undefined;
             external_link?: string | undefined;
-            merkle: Record<string, string>;
             name: string;
             seller_fee_basis_points: number;
             fee_recipient: string;
             platform_fee_basis_points: number;
             platform_fee_recipient: string;
             trusted_forwarder: string;
+            merkle: Record<string, string>;
         }, {
-            merkle?: Record<string, string> | undefined;
             description?: string | undefined;
             image?: string | File | Buffer | undefined;
             external_link?: string | undefined;
@@ -44,6 +43,7 @@ static schema: {
             platform_fee_basis_points?: number | undefined;
             platform_fee_recipient?: string | undefined;
             trusted_forwarder?: string | undefined;
+            merkle?: Record<string, string> | undefined;
             name: string;
         }>;
         output: zod.ZodObject<zod.extendShape<zod.extendShape<zod.extendShape<{
@@ -63,18 +63,18 @@ static schema: {
             description?: string | undefined;
             image?: string | undefined;
             external_link?: string | undefined;
-            merkle: Record<string, string>;
             name: string;
             seller_fee_basis_points: number;
             fee_recipient: string;
+            merkle: Record<string, string>;
         }, {
             [x: string]: Json;
-            merkle?: Record<string, string> | undefined;
             description?: string | undefined;
             image?: string | undefined;
             external_link?: string | undefined;
             seller_fee_basis_points?: number | undefined;
             fee_recipient?: string | undefined;
+            merkle?: Record<string, string> | undefined;
             name: string;
         }>;
         input: zod.ZodObject<zod.extendShape<zod.extendShape<{
@@ -91,17 +91,17 @@ static schema: {
             description?: string | undefined;
             image?: string | File | Buffer | undefined;
             external_link?: string | undefined;
-            merkle: Record<string, string>;
             name: string;
             seller_fee_basis_points: number;
             fee_recipient: string;
+            merkle: Record<string, string>;
         }, {
-            merkle?: Record<string, string> | undefined;
             description?: string | undefined;
             image?: string | File | Buffer | undefined;
             external_link?: string | undefined;
             seller_fee_basis_points?: number | undefined;
             fee_recipient?: string | undefined;
+            merkle?: Record<string, string> | undefined;
             name: string;
         }>;
     };
