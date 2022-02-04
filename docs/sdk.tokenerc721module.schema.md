@@ -8,7 +8,7 @@
 
 ```typescript
 static schema: {
-        deploy: zod.ZodObject<zod.extendShape<zod.extendShape<zod.extendShape<{
+        deploy: zod.ZodObject<zod.extendShape<zod.extendShape<zod.extendShape<zod.extendShape<{
             name: zod.ZodString;
             description: zod.ZodOptional<zod.ZodString>;
             image: zod.ZodOptional<zod.ZodUnion<[zod.ZodTypeAny, zod.ZodString]>>;
@@ -16,6 +16,8 @@ static schema: {
         }, {
             seller_fee_basis_points: zod.ZodDefault<zod.ZodEffects<zod.ZodNumber, number, number>>;
             fee_recipient: zod.ZodDefault<zod.ZodString>;
+        }>, {
+            symbol: zod.ZodDefault<zod.ZodOptional<zod.ZodString>>;
         }>, {
             platform_fee_basis_points: zod.ZodDefault<zod.ZodEffects<zod.ZodNumber, number, number>>;
             platform_fee_recipient: zod.ZodDefault<zod.ZodString>;
@@ -25,6 +27,7 @@ static schema: {
             description?: string | undefined;
             image?: any;
             external_link?: string | undefined;
+            symbol: string;
             name: string;
             seller_fee_basis_points: number;
             fee_recipient: string;
@@ -32,6 +35,7 @@ static schema: {
             platform_fee_recipient: string;
             trusted_forwarder: string;
         }, {
+            symbol?: string | undefined;
             description?: string | undefined;
             image?: any;
             external_link?: string | undefined;
@@ -42,7 +46,7 @@ static schema: {
             trusted_forwarder?: string | undefined;
             name: string;
         }>;
-        output: zod.ZodObject<zod.extendShape<zod.extendShape<{
+        output: zod.ZodObject<zod.extendShape<zod.extendShape<zod.extendShape<{
             name: zod.ZodString;
             description: zod.ZodOptional<zod.ZodString>;
             image: zod.ZodOptional<zod.ZodUnion<[zod.ZodTypeAny, zod.ZodString]>>;
@@ -52,16 +56,20 @@ static schema: {
         }>, {
             seller_fee_basis_points: zod.ZodDefault<zod.ZodEffects<zod.ZodNumber, number, number>>;
             fee_recipient: zod.ZodDefault<zod.ZodString>;
+        }>, {
+            symbol: zod.ZodDefault<zod.ZodOptional<zod.ZodString>>;
         }>, "strip", zod.ZodLazy<zod.ZodType<Json, zod.ZodTypeDef, Json>>, {
             [x: string]: Json;
             description?: string | undefined;
             image?: string | undefined;
             external_link?: string | undefined;
+            symbol: string;
             name: string;
             seller_fee_basis_points: number;
             fee_recipient: string;
         }, {
             [x: string]: Json;
+            symbol?: string | undefined;
             description?: string | undefined;
             image?: string | undefined;
             external_link?: string | undefined;
@@ -69,7 +77,7 @@ static schema: {
             fee_recipient?: string | undefined;
             name: string;
         }>;
-        input: zod.ZodObject<zod.extendShape<{
+        input: zod.ZodObject<zod.extendShape<zod.extendShape<{
             name: zod.ZodString;
             description: zod.ZodOptional<zod.ZodString>;
             image: zod.ZodOptional<zod.ZodUnion<[zod.ZodTypeAny, zod.ZodString]>>;
@@ -77,14 +85,18 @@ static schema: {
         }, {
             seller_fee_basis_points: zod.ZodDefault<zod.ZodEffects<zod.ZodNumber, number, number>>;
             fee_recipient: zod.ZodDefault<zod.ZodString>;
+        }>, {
+            symbol: zod.ZodDefault<zod.ZodOptional<zod.ZodString>>;
         }>, "strip", zod.ZodTypeAny, {
             description?: string | undefined;
             image?: any;
             external_link?: string | undefined;
+            symbol: string;
             name: string;
             seller_fee_basis_points: number;
             fee_recipient: string;
         }, {
+            symbol?: string | undefined;
             description?: string | undefined;
             image?: any;
             external_link?: string | undefined;
