@@ -11,7 +11,7 @@ import { NATIVE_TOKEN_ADDRESS } from "../src/constants/currency";
 
 global.fetch = require("node-fetch");
 
-describe("Voucher Contract", async () => {
+describe("NFT sig minting", async () => {
   let nftContract: NFTCollection;
 
   let adminWallet: SignerWithAddress, samWallet: SignerWithAddress;

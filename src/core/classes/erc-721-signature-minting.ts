@@ -11,8 +11,6 @@ import { TransactionResultWithId } from "../types";
 import { setErc20Allowance } from "../../common/currency";
 import { BigNumber } from "ethers";
 import { MintWithSignatureEvent } from "@thirdweb-dev/contracts/dist/TokenERC721";
-import { v4 as uuidv4 } from "uuid";
-import { hexlify, toUtf8Bytes } from "ethers/lib/utils";
 import invariant from "tiny-invariant";
 import { ContractWrapper } from "./contract-wrapper";
 import { ITokenERC721, TokenERC721 } from "@thirdweb-dev/contracts";
@@ -63,10 +61,7 @@ export class Erc721SignatureMinting {
   ): Promise<TransactionResultWithId> {
     const mintRequest = signedPayload.payload;
     const signature = signedPayload.signature;
-    const message = {
-      ...this.mapPayloadToContractStruct(mintRequest),
-      uri: mintRequest.uri,
-    };
+    const message = this.mapPayloadToContractStruct(mintRequest);
     const overrides = await this.contractWrapper.getCallOverrides();
     await setErc20Allowance(
       this.contractWrapper,
@@ -102,10 +97,7 @@ export class Erc721SignatureMinting {
     const signature = signedPayload.signature;
     const message = this.mapPayloadToContractStruct(mintRequest);
     const verification: [boolean, string] =
-      await this.contractWrapper.readContract.verify(
-        { ...message, uri: mintRequest.uri },
-        signature,
-      );
+      await this.contractWrapper.readContract.verify(message, signature);
     return verification[0];
   }
 
@@ -154,16 +146,6 @@ export class Erc721SignatureMinting {
   public async generateBatch(
     payloadsToSign: PayloadToSign[],
   ): Promise<SignedPayload[]> {
-    const resolveId = (mintRequest: FilledSignaturePayload): string => {
-      if (mintRequest.uid === undefined) {
-        const buffer = Buffer.alloc(16);
-        uuidv4({}, buffer);
-        return hexlify(toUtf8Bytes(buffer.toString("hex")));
-      } else {
-        return hexlify(mintRequest.uid as string);
-      }
-    };
-
     await this.roles.verify(
       ["minter"],
       await this.contractWrapper.getSignerAddress(),
@@ -183,11 +165,9 @@ export class Erc721SignatureMinting {
 
     return await Promise.all(
       parsedRequests.map(async (m, i) => {
-        const uid = resolveId(m);
         const uri = uris[i];
         const finalPayload = SignaturePayloadOutput.parse({
           ...m,
-          uid,
           uri,
         });
         const signature = await this.contractWrapper.signTypedData(
@@ -199,11 +179,7 @@ export class Erc721SignatureMinting {
             verifyingContract: this.contractWrapper.readContract.address,
           },
           { MintRequest },
-          {
-            ...this.mapPayloadToContractStruct(finalPayload),
-            uri,
-            uid,
-          },
+          this.mapPayloadToContractStruct(finalPayload),
         );
         return {
           payload: finalPayload,
@@ -231,6 +207,7 @@ export class Erc721SignatureMinting {
     return {
       to: mintRequest.to,
       price: mintRequest.price,
+      uri: mintRequest.uri,
       currency: mintRequest.currencyAddress,
       validityEndTimestamp: mintRequest.mintEndTime,
       validityStartTimestamp: mintRequest.mintStartTime,
