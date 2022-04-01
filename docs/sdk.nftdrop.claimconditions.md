@@ -34,6 +34,6 @@ const claimConditions = [
     price: 0.08, // public sale price
   }
 ]);
-await dropContract.claimConditions.set(claimConditions);
+await contract.claimConditions.set(claimConditions);
 ```
 
