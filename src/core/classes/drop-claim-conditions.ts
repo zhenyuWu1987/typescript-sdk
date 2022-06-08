@@ -30,9 +30,7 @@ import deepEqual from "fast-deep-equal";
  * Manages claim conditions for NFT Drop contracts
  * @public
  */
-export class DropClaimConditions<
-  TContract extends SignatureDrop | DropERC721 | DropERC20,
-> {
+export class DropClaimConditions<TContract extends DropERC721 | DropERC20> {
   private contractWrapper;
   private metadata;
   private storage: IStorage;
@@ -215,7 +213,6 @@ export class DropClaimConditions<
           contractType,
         )
           ? await this.contractWrapper.readContract.verifyClaimMerkleProof(
-              activeConditionIndex,
               addressToCheck,
               quantity,
               {
